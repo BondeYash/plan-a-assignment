@@ -59,6 +59,10 @@ describe("appointmentSchema", () => {
     expect(isValid({ preferredDate: "2030-02-30" })).toBe(false);
   });
 
+  test.each(["name", "message"])("rejects a NUL character in %s", (field) => {
+    expect(isValid({ [field]: "Test\0Person" })).toBe(false);
+  });
+
   test("rejects a service the clinic does not offer", () => {
     expect(isValid({ service: "haircut" })).toBe(false);
   });

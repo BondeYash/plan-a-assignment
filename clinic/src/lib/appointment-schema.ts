@@ -9,13 +9,19 @@ function normalisePhone(value: string): string {
   return value.replace(/[\s-]/g, "").replace(/^(?:\+91|91|0)(?=\d{10}$)/, "");
 }
 
+/** Postgres text columns cannot store the invisible NUL character. */
+function hasNoNulCharacter(value: string): boolean {
+  return !value.includes("\0");
+}
+
 /** The single source of truth for validation: the form and the API both use it. */
 export const appointmentSchema = z.object({
   name: z
     .string("Enter your name")
     .trim()
     .min(2, "Enter your name")
-    .max(80, "Use 80 characters or fewer"),
+    .max(80, "Use 80 characters or fewer")
+    .refine(hasNoNulCharacter, "Remove any special characters"),
   phone: z
     .string("Enter your mobile number")
     .transform(normalisePhone)
@@ -29,7 +35,12 @@ export const appointmentSchema = z.object({
   service: z
     .string("Choose a service")
     .refine((id) => serviceIds.includes(id), "Choose a service"),
-  message: z.string().trim().max(500, "Use 500 characters or fewer").default(""),
+  message: z
+    .string()
+    .trim()
+    .max(500, "Use 500 characters or fewer")
+    .refine(hasNoNulCharacter, "Remove any special characters")
+    .default(""),
 });
 
 export type AppointmentInput = z.infer<typeof appointmentSchema>;
