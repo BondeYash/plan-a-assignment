@@ -1,26 +1,23 @@
 import Image from "next/image";
 import { clinic } from "@/data/clinic";
-import consultation from "@/images/consultation.jpg";
+import treatmentRoom from "@/images/treatment-room.jpg";
 
 export function About() {
   return (
-    <section id="about" className="py-16 lg:py-24">
+    <section id="about" className="overflow-hidden py-16 lg:py-24">
       <div className="container-page grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
-        <figure>
+        <div className="mask-tooth reveal-tooth aspect-square w-full max-w-lg justify-self-center overflow-hidden lg:max-w-none">
           <Image
-            src={consultation}
-            alt="A patient in a dental chair looking at an X-ray on screen during a consultation"
+            src={treatmentRoom}
+            alt="Bright treatment room with a teal dental chair beside a large window"
             placeholder="blur"
-            sizes="(min-width: 1152px) 540px, (min-width: 1024px) 45vw, 100vw"
-            className="rounded-3xl"
+            sizes="(min-width: 1024px) 760px, 150vw"
+            className="h-full w-full object-cover"
           />
-          <figcaption className="mt-3 text-base">
-            Going through an X-ray together. Stock photo, not {clinic.doctor}.
-          </figcaption>
-        </figure>
+        </div>
         <div>
-          <h2 className="text-4xl font-bold lg:text-5xl">About {clinic.doctor}</h2>
-          <div className="mt-5 max-w-prose space-y-4">
+          <h2 className="heading-section">Meet {clinic.doctor}</h2>
+          <div className="mt-6 max-w-prose space-y-4 text-xl">
             <p>
               {clinic.doctor} is a general and family dentist. She opened this clinic in
               Kothrud for people who avoid the dentist because no one ever told them what was

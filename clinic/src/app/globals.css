@@ -1,19 +1,40 @@
 @import "tailwindcss";
 
+/* Short screens, such as a phone held sideways. */
+@custom-variant short (@media (max-height: 480px));
+
 @theme {
   --color-enamel: #ffffff;
-  --color-gum: #f7bfba;
-  --color-mint: #dcefe7;
-  --color-scrub: #0d6350;
-  --color-scrub-dark: #094a3c;
-  --color-beet: #43112d;
+  /* Bubblegum is the default. Other flavours override these further down. */
+  --color-bright: #ff9ec4;
+  --color-soft: #ffe3ee;
+  --color-deep: #4a0d35;
+  --color-action: #4a2bd6;
+  --color-action-dark: #351ca6;
   --color-error: #a3172b;
 
-  --font-sans: var(--font-mukta), sans-serif;
-  --font-display: var(--font-baloo), sans-serif;
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  --font-sans: var(--font-figtree), sans-serif;
 }
 
 @layer base {
+  [data-flavour="mint"] {
+    --color-bright: #5fe0b0;
+    --color-soft: #dcf8ec;
+    --color-deep: #06332f;
+    --color-action: #b8154b;
+    --color-action-dark: #8f0d38;
+  }
+
+  [data-flavour="mango"] {
+    --color-bright: #ffb92e;
+    --color-soft: #fff0c9;
+    --color-deep: #3b1503;
+    --color-action: #b3221a;
+    --color-action-dark: #8a1610;
+  }
+
   html {
     scroll-behavior: smooth;
     /* Keeps headings clear of the sticky header after a menu link is used. */
@@ -23,13 +44,14 @@
   h1,
   h2,
   h3 {
-    font-family: var(--font-display);
+    font-weight: 800;
     line-height: 1.1;
+    letter-spacing: -0.025em;
     text-wrap: balance;
   }
 
   :focus-visible {
-    outline: 3px solid var(--color-beet);
+    outline: 3px solid var(--color-deep);
     outline-offset: 3px;
   }
 
@@ -47,6 +69,12 @@
   padding-inline: 1.25rem;
 }
 
+@utility heading-section {
+  font-size: clamp(2.5rem, 6vw, 5rem);
+  line-height: 1;
+  letter-spacing: -0.035em;
+}
+
 @utility button-primary {
   display: inline-flex;
   align-items: center;
@@ -54,12 +82,19 @@
   min-height: 3rem;
   padding: 0.5rem 1.5rem;
   border-radius: 9999px;
-  background: var(--color-scrub);
+  background: var(--color-action);
   color: var(--color-enamel);
   font-weight: 600;
+  transition:
+    background-color 200ms,
+    scale 200ms var(--ease-spring);
 
   &:hover {
-    background: var(--color-scrub-dark);
+    background: var(--color-action-dark);
+  }
+
+  &:active {
+    scale: 0.96;
   }
 }
 
@@ -67,8 +102,130 @@
 @utility select-chevron {
   appearance: none;
   padding-right: 2.75rem;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='%2343112d' stroke-width='2'%3E%3Cpath d='m1 1.5 5 5 5-5'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='%23333' stroke-width='2'%3E%3Cpath d='m1 1.5 5 5 5-5'/%3E%3C/svg%3E");
   background-position: right 1rem center;
   background-repeat: no-repeat;
   background-size: 0.75rem;
+}
+
+@utility button-bright {
+  @apply button-primary;
+  background: var(--color-bright);
+  color: var(--color-deep);
+
+  &:hover {
+    background: var(--color-enamel);
+  }
+
+  &:focus-visible {
+    outline-color: var(--color-enamel);
+  }
+}
+
+/* Cuts an element into the shape of a tooth. */
+@utility mask-tooth {
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='8 8 48 48'%3E%3Cpath d='M20 8c5 0 8 3 12 3s7-3 12-3c8 0 12 6 12 14 0 7-3 11-5 17-2 7-2 17-7 17-5 0-4-14-12-14s-7 14-12 14c-5 0-5-10-7-17-2-6-5-10-5-17C8 14 12 8 20 8z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+}
+
+/* A menu link whose underline grows from the left. */
+@utility link-grow {
+  padding-block: 0.25rem;
+  background: linear-gradient(currentColor, currentColor) left bottom / 0 2px no-repeat;
+  transition: background-size 250ms ease-out;
+
+  &:hover,
+  &:focus-visible {
+    background-size: 100% 2px;
+  }
+}
+
+/* All larger movement lives here, so people who ask for reduced motion get none of it. */
+@media (prefers-reduced-motion: no-preference) {
+  .jaw-upper {
+    --closed: calc((100svh - 4rem) / 2 - 100%);
+    animation: jaw-open 1000ms cubic-bezier(0.7, 0, 0.2, 1) 250ms backwards;
+  }
+
+  .jaw-lower {
+    --closed: calc((100svh - 4rem) / -2 + 100%);
+    animation: jaw-open 1000ms cubic-bezier(0.7, 0, 0.2, 1) 250ms backwards;
+  }
+
+  .menu-open {
+    animation: menu-open 200ms ease-out;
+  }
+
+  .pop-in {
+    animation: pop-in 500ms var(--ease-spring);
+  }
+
+  /* Tied to scroll position. Browsers without support show the content as normal. */
+  @supports (animation-timeline: view()) {
+    .reveal-rise {
+      animation: rise linear backwards;
+      animation-timeline: view();
+      animation-range: entry 0% entry 80%;
+    }
+
+    .reveal-tooth {
+      animation: tooth-turn linear backwards;
+      animation-timeline: view();
+      animation-range: entry 0% cover 50%;
+    }
+  }
+
+  ::view-transition-old(root) {
+    animation: none;
+  }
+
+  ::view-transition-new(root) {
+    animation: flavour-spread 700ms ease-in-out;
+    mix-blend-mode: normal;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
+  }
+}
+
+@keyframes jaw-open {
+  from {
+    transform: translateY(var(--closed));
+  }
+}
+
+@keyframes menu-open {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+}
+
+@keyframes pop-in {
+  from {
+    transform: scale(0.4) rotate(-20deg);
+  }
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(5rem) scale(0.94);
+  }
+}
+
+@keyframes tooth-turn {
+  from {
+    transform: rotate(-14deg) scale(0.8);
+  }
+}
+
+@keyframes flavour-spread {
+  from {
+    clip-path: circle(0 at var(--spread-x) var(--spread-y));
+  }
+  to {
+    clip-path: circle(150vmax at var(--spread-x) var(--spread-y));
+  }
 }

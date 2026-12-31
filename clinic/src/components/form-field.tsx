@@ -31,7 +31,7 @@ export function FormField({ name, label, error, children }: FormFieldProps) {
         "aria-invalid": Boolean(error),
         "aria-describedby": error ? errorId : undefined,
         className:
-          "block min-h-12 w-full min-w-0 rounded-xl border-2 border-beet/50 bg-enamel px-4 py-2 aria-invalid:border-error",
+          "block min-h-12 w-full min-w-0 rounded-xl border-2 border-deep/50 bg-enamel px-4 py-2 aria-invalid:border-error",
       })}
       {error && (
         <p id={errorId} className="mt-1 text-base text-error">

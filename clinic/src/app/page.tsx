@@ -1,4 +1,5 @@
 import { About } from "@/components/about";
+import { BookingProvider } from "@/components/booking-context";
 import { Contact } from "@/components/contact";
 import { DentistJsonLd } from "@/components/dentist-json-ld";
 import { Footer } from "@/components/footer";
@@ -14,10 +15,12 @@ export default function HomePage() {
       <Header />
       <main>
         <Hero />
-        <Services />
-        <About />
-        <Reviews />
-        <Contact />
+        <BookingProvider>
+          <Services />
+          <About />
+          <Reviews />
+          <Contact />
+        </BookingProvider>
       </main>
       <Footer />
     </>

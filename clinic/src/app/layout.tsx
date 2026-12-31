@@ -1,15 +1,10 @@
-import type { Metadata, Viewport } from "next";
-import { Baloo_2, Mukta } from "next/font/google";
+import type { Metadata } from "next";
+import { Figtree } from "next/font/google";
 import { clinic } from "@/data/clinic";
 import { siteUrl } from "@/lib/site";
 import "./globals.css";
 
-const baloo = Baloo_2({ subsets: ["latin"], variable: "--font-baloo" });
-const mukta = Mukta({
-  subsets: ["latin"],
-  weight: ["400", "600"],
-  variable: "--font-mukta",
-});
+const figtree = Figtree({ subsets: ["latin"], variable: "--font-figtree" });
 
 const title = `Dentist in Kothrud, Pune | ${clinic.name}`;
 
@@ -30,12 +25,16 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image" },
 };
 
-export const viewport: Viewport = { themeColor: "#f7bfba" };
-
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en-IN" className={`${baloo.variable} ${mukta.variable}`}>
-      <body className="bg-enamel text-lg text-beet antialiased">{children}</body>
+    <html
+      lang="en-IN"
+      data-scroll-behavior="smooth"
+      className={figtree.variable}
+    >
+      <body className="bg-enamel text-lg text-deep antialiased">
+        {children}
+      </body>
     </html>
   );
 }
