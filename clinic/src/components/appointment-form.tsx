@@ -73,6 +73,7 @@ export function AppointmentForm() {
     if (response.ok) {
       setStatus("success");
       setMessage(response.message);
+      setServiceId("");
     } else {
       setStatus("idle");
       showErrors(form, response.fieldErrors ?? {}, response.message);
@@ -95,7 +96,6 @@ export function AppointmentForm() {
           onClick={() => {
             setStatus("idle");
             setMessage("");
-            setServiceId("");
           }}
           className="mt-6 min-h-11 font-semibold underline underline-offset-4"
         >
@@ -109,7 +109,15 @@ export function AppointmentForm() {
 
   return (
     // noValidate turns off the browser's own pop-ups so our messages are shown.
-    <form onSubmit={handleSubmit} onChange={clearFieldError} noValidate className="space-y-5">
+    // method="post" keeps names and phone numbers out of the URL if someone
+    // submits before the JavaScript has loaded.
+    <form
+      method="post"
+      onSubmit={handleSubmit}
+      onChange={clearFieldError}
+      noValidate
+      className="space-y-5"
+    >
       <FormField name="name" label="Name" error={fieldErrors.name?.[0]}>
         {(props) => <input {...props} type="text" autoComplete="name" required />}
       </FormField>
@@ -138,7 +146,12 @@ export function AppointmentForm() {
           )}
         </FormField>
 
-        <FormField name="service" label="Service" error={fieldErrors.service?.[0]}>
+        <FormField
+          name="service"
+          label="Service"
+          // The services list can also choose a service, which fires no change event here.
+          error={serviceId ? undefined : fieldErrors.service?.[0]}
+        >
           {(props) => (
             <select
               {...props}
