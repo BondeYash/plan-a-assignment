@@ -1,0 +1,27 @@
+{% comment %}
+  Shows "Free shipping above ₹X" on the product page.
+  X comes from Theme settings > Free shipping. Leaving it empty hides the message.
+
+  The amount is in the store's own currency, so the message is also hidden for
+  shoppers who see prices in another currency.
+{% endcomment %}
+{%- liquid
+  assign threshold = settings.free_shipping_threshold | default: 0
+  assign currency = localization.country.currency.iso_code
+-%}
+{%- if threshold > 0 and currency == shop.currency -%}
+  <p class="free-shipping-message">
+    <span class="svg-wrapper" aria-hidden="true">{{ 'icon-truck.svg' | inline_asset_content }}</span>
+    {% comment %} The money filter expects the smallest unit, paise, so multiply by 100. {% endcomment %}
+    Free shipping above {{ threshold | times: 100 | money_without_trailing_zeros }}
+  </p>
+{%- endif -%}
+
+{% stylesheet %}
+  .free-shipping-message {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    margin: 1.2rem 0;
+  }
+{% endstylesheet %}

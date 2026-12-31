@@ -1400,6 +1400,17 @@
     ]
   },
   {
+    "name": "Free shipping",
+    "settings": [
+      {
+        "type": "number",
+        "id": "free_shipping_threshold",
+        "label": "Free shipping above",
+        "info": "In your store currency. Shown on product pages. Leave empty to hide the message."
+      }
+    ]
+  },
+  {
     "name": "t:settings_schema.cart.name",
     "settings": [
       {
