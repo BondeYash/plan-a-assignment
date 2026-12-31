@@ -3,7 +3,7 @@
 | Folder | Task | Status |
 | --- | --- | --- |
 | [`clinic/`](clinic) | 1. Clinic landing page (Next.js) | Done: [live site](https://plan-a-assignment.vercel.app) |
-| `shopify/` | 2B. Shop by Occasion section (Shopify) | Not started |
+| [`shopify/`](shopify) | 2B. Shop by Occasion section (Shopify) | Done |
 | [`REVIEW.md`](REVIEW.md) | 3. Debug and SEO review | Done |
 
 ## Task 1: run it locally
