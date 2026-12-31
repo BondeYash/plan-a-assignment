@@ -11,6 +11,9 @@ export function Hero() {
     >
       <div className="container-page">
         <h1 className="text-[clamp(3.5rem,min(14vw,20svh),11rem)] leading-[0.95] tracking-[-0.04em] short:text-5xl">
+          <span className="mb-4 block text-xl leading-tight tracking-normal sm:text-2xl short:mb-1 short:text-base">
+            Dentist in {clinic.address.locality}, {clinic.address.city}
+          </span>{" "}
           Open wide,
           <br />
           <span className="lg:ml-[1.9em]">Kothrud.</span>
