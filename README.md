@@ -42,6 +42,12 @@ Open http://localhost:3000. Without a `DATABASE_URL`, appointments are saved to 
 - **Content:** the address, phone number, hours and reviews are placeholders. The coordinates point to Kothrud in general.
 - **Reviews:** left out of the structured data because they are not real.
 
-## Photos
+## Design
 
-From Unsplash: [treatment room](https://images.unsplash.com/photo-1629909613654-28e377c37b09), [consultation](https://images.unsplash.com/photo-1606811841689-23dfddce3e95).
+- **Idea:** the hero is a mouth that opens on load, and the logo is an "n" for Nilanjana that is also a smiling tooth.
+- **Colours:** visitors can pick one of three toothpaste flavours. Each one only changes CSS variables.
+- **Motion:** CSS only, with no animation library. It is turned off for people who ask their device for reduced motion.
+
+## Photo
+
+From Unsplash: [treatment room](https://images.unsplash.com/photo-1629909613654-28e377c37b09).
