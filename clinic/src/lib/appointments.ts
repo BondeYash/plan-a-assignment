@@ -33,10 +33,23 @@ async function readFileAppointments(): Promise<Appointment[]> {
   }
 }
 
-async function saveToFile(appointment: Appointment) {
+async function addToFile(appointment: Appointment) {
   const appointments = await readFileAppointments();
   await mkdir(path.dirname(DATA_FILE), { recursive: true });
   await writeFile(DATA_FILE, JSON.stringify([...appointments, appointment], null, 2));
+}
+
+let lastWrite: Promise<void> = Promise.resolve();
+
+/**
+ * Runs file writes one after another. Without this, two bookings at the same
+ * moment would both read the old list, and one would overwrite the other.
+ */
+function saveToFile(appointment: Appointment): Promise<void> {
+  const write = lastWrite.then(() => addToFile(appointment));
+  // A failed write is reported to its own caller but must not block later ones.
+  lastWrite = write.catch(() => {});
+  return write;
 }
 
 /** Saves to Postgres when DATABASE_URL is set, or to a local JSON file in development. */
