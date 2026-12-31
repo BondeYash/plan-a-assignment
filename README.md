@@ -2,7 +2,7 @@
 
 | Folder | Task | Status |
 | --- | --- | --- |
-| [`clinic/`](clinic) | 1. Clinic landing page (Next.js) | Built, not deployed yet |
+| [`clinic/`](clinic) | 1. Clinic landing page (Next.js) | Done: [live site](https://plan-a-assignment.vercel.app) |
 | `shopify/` | 2B. Shop by Occasion section (Shopify) | Not started |
 | `REVIEW.md` | 3. Debug and SEO review | Not started |
 
@@ -32,6 +32,12 @@ Open http://localhost:3000. Without a `DATABASE_URL`, appointments are saved to 
 2. Import this repository in Vercel and set the root directory to `clinic`.
 3. Add `DATABASE_URL` as an environment variable, then deploy.
 4. Only for a custom domain: set `NEXT_PUBLIC_SITE_URL` to it. Otherwise the Vercel production URL is used.
+
+### Lighthouse
+
+Mobile run on the live site: 100 in Performance, Accessibility, Best Practices and SEO.
+
+![Lighthouse mobile scores for the live site](docs/lighthouse-mobile.png)
 
 ## Assumptions
 
