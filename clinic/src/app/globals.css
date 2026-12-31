@@ -1,0 +1,64 @@
+@import "tailwindcss";
+
+@theme {
+  --color-enamel: #ffffff;
+  --color-gum: #f7bfba;
+  --color-mint: #dcefe7;
+  --color-scrub: #0d6350;
+  --color-scrub-dark: #094a3c;
+  --color-beet: #43112d;
+  --color-error: #a3172b;
+
+  --font-sans: var(--font-mukta), sans-serif;
+  --font-display: var(--font-baloo), sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    /* Keeps headings clear of the sticky header after a menu link is used. */
+    scroll-padding-top: 5rem;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    line-height: 1.1;
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-beet);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+@utility container-page {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 72rem;
+  padding-inline: 1.25rem;
+}
+
+@utility button-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3rem;
+  padding: 0.5rem 1.5rem;
+  border-radius: 9999px;
+  background: var(--color-scrub);
+  color: var(--color-enamel);
+  font-weight: 600;
+
+  &:hover {
+    background: var(--color-scrub-dark);
+  }
+}
