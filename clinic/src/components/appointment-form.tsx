@@ -2,7 +2,9 @@
 
 import { useState, type ChangeEvent, type SubmitEvent } from "react";
 import { z } from "zod";
+import { useBooking } from "@/components/booking-context";
 import { FormField } from "@/components/form-field";
+import { ServiceTooth } from "@/components/service-tooth";
 import { clinic } from "@/data/clinic";
 import { services } from "@/data/services";
 import {
@@ -36,6 +38,7 @@ function focusOnMount(element: HTMLElement | null) {
 }
 
 export function AppointmentForm() {
+  const { serviceId, setServiceId } = useBooking();
   const [status, setStatus] = useState<Status>("idle");
   const [message, setMessage] = useState("");
   const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
@@ -84,13 +87,15 @@ export function AppointmentForm() {
   if (status === "success") {
     return (
       <div role="status">
-        <h3 ref={focusOnMount} tabIndex={-1} className="text-3xl font-bold">Request received</h3>
+        <ServiceTooth serviceId="check-up" className="pop-in mb-4 size-24" />
+        <h3 ref={focusOnMount} tabIndex={-1} className="text-4xl">Request received</h3>
         <p className="mt-3">{message}</p>
         <button
           type="button"
           onClick={() => {
             setStatus("idle");
             setMessage("");
+            setServiceId("");
           }}
           className="mt-6 min-h-11 font-semibold underline underline-offset-4"
         >
@@ -138,7 +143,8 @@ export function AppointmentForm() {
             <select
               {...props}
               className={`${props.className} select-chevron`}
-              defaultValue=""
+              value={serviceId}
+              onChange={(event) => setServiceId(event.target.value)}
               required
             >
               <option value="" disabled>
