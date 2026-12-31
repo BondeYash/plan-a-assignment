@@ -135,7 +135,12 @@ export function AppointmentForm() {
 
         <FormField name="service" label="Service" error={fieldErrors.service?.[0]}>
           {(props) => (
-            <select {...props} defaultValue="" required>
+            <select
+              {...props}
+              className={`${props.className} select-chevron`}
+              defaultValue=""
+              required
+            >
               <option value="" disabled>
                 Choose a service
               </option>
