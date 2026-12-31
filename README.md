@@ -63,6 +63,16 @@ Mobile run on the live site: 100 in Performance, Accessibility, Best Practices a
 - **Privacy:** add a privacy notice and delete old requests, because they contain personal details.
 - **Automation:** run lint, types and tests on every push, plus browser tests of the booking flow.
 
+## Time and tools
+
+| Task | Build time |
+| --- | --- |
+| 1. Clinic site | About 1 hour |
+| 2. Shopify section | About 30 minutes |
+| 3. Review | About 10 minutes |
+
+I built this with an AI coding assistant (Claude Code), which wrote most of the code. I chose the design direction, set up the accounts and reviewed the results.
+
 ## Photo
 
 From Unsplash: [treatment room](https://images.unsplash.com/photo-1629909613654-28e377c37b09).
