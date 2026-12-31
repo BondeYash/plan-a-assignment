@@ -59,6 +59,13 @@
     html {
       scroll-behavior: auto;
     }
+
+    /* Hover and open effects still happen, but without movement in between. */
+    *,
+    ::before,
+    ::after {
+      transition-duration: 0s !important;
+    }
   }
 }
 

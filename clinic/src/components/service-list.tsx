@@ -59,7 +59,7 @@ export function ServiceList() {
             <div
               id={panelId}
               inert={!isOpen}
-              className={`grid transition-[grid-template-rows] duration-500 ease-out motion-reduce:transition-none ${
+              className={`grid transition-[grid-template-rows] duration-500 ease-out ${
                 isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
               }`}
             >
