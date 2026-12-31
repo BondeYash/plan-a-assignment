@@ -1,0 +1,85 @@
+/* Mobile first: one row that scrolls sideways, with the next card peeking in. */
+.shop-by-occasion__header {
+  margin-bottom: 2.4rem;
+}
+
+.shop-by-occasion__heading,
+.shop-by-occasion__subheading {
+  margin: 0;
+}
+
+.shop-by-occasion__subheading {
+  margin-top: 0.8rem;
+}
+
+.shop-by-occasion__list {
+  display: flex;
+  gap: 1.6rem;
+  /* Stretch to the screen edges, past the 1.5rem padding of .page-width. */
+  margin: 0 -1.5rem;
+  padding: 0 1.5rem 1.2rem;
+  list-style: none;
+  overflow-x: auto;
+  scroll-padding-inline: 1.5rem;
+  scroll-snap-type: x mandatory;
+}
+
+.shop-by-occasion__item {
+  flex: 0 0 72vw;
+  scroll-snap-align: start;
+}
+
+.shop-by-occasion__link {
+  display: block;
+  color: rgb(var(--color-foreground));
+  text-decoration: none;
+}
+
+/* The fixed shape reserves space, so the page does not jump when images load. */
+.shop-by-occasion__media {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: var(--collection-card-corner-radius);
+  background: rgba(var(--color-foreground), 0.05);
+}
+
+.shop-by-occasion__media img,
+.shop-by-occasion__media svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.shop-by-occasion__badge {
+  position: absolute;
+  top: 1.2rem;
+  left: 1.2rem;
+  max-width: calc(100% - 2.4rem);
+}
+
+.shop-by-occasion__title {
+  margin: 1.2rem 0 0;
+}
+
+.shop-by-occasion__link[href]:hover .shop-by-occasion__title {
+  text-decoration: underline;
+  text-underline-offset: 0.3rem;
+}
+
+/* 750px is where Dawn switches to its desktop layout. */
+@media screen and (min-width: 750px) {
+  .shop-by-occasion__header {
+    margin-bottom: 3.2rem;
+  }
+
+  .shop-by-occasion__list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 3.2rem 2.4rem;
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+  }
+}
