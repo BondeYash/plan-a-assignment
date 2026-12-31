@@ -21,7 +21,7 @@ Open http://localhost:3000. Without a `DATABASE_URL`, appointments are saved to 
 
 | Command | What it does |
 | --- | --- |
-| `npm test` | Runs the validation tests |
+| `npm test` | Runs the validation, storage and API tests |
 | `npm run lint` | Runs ESLint |
 | `npm run typecheck` | Checks the types |
 | `npm run build` | Builds for production |
@@ -30,7 +30,8 @@ Open http://localhost:3000. Without a `DATABASE_URL`, appointments are saved to 
 
 1. Create a free Neon Postgres database and run `clinic/db/schema.sql` in its SQL editor.
 2. Import this repository in Vercel and set the root directory to `clinic`.
-3. Add `DATABASE_URL` and `NEXT_PUBLIC_SITE_URL` as environment variables, then deploy.
+3. Add `DATABASE_URL` as an environment variable, then deploy.
+4. Only for a custom domain: set `NEXT_PUBLIC_SITE_URL` to it. Otherwise the Vercel production URL is used.
 
 ## Assumptions
 
@@ -47,6 +48,14 @@ Open http://localhost:3000. Without a `DATABASE_URL`, appointments are saved to 
 - **Idea:** the hero is a mouth that opens on load, and the logo is an "n" for Nilanjana that is also a smiling tooth.
 - **Colours:** visitors can pick one of three toothpaste flavours. Each one only changes CSS variables.
 - **Motion:** CSS only, with no animation library. It is turned off for people who ask their device for reduced motion.
+
+## What I would improve
+
+- **Spam:** limit requests per visitor and add a bot check. The API is public and has neither today.
+- **Duplicates:** the form blocks double submits, but the server does not detect a repeated booking.
+- **Alerts:** message the clinic when a request arrives. Today someone has to look in the database.
+- **Privacy:** add a privacy notice and delete old requests, because they contain personal details.
+- **Automation:** run lint, types and tests on every push, plus browser tests of the booking flow.
 
 ## Photo
 
